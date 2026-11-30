@@ -22,7 +22,7 @@ python -m unittest discover -s TRPO/code -p test_trpo_demo.py -v
 
 每个上下文有独立参数 $\theta_i$，动作 1 概率为 $\sigma(\theta_i)$。上下文分布固定，不受动作影响，因此精确代理增益恰等于真实价值增益。这能核对优化器，却不能用来证明一般 MDP 中代理目标与真实性能一致。
 
-演示直接枚举动作与上下文期望，不抽样，没有 Critic、GAE、Gymnasium 或深层网络。它实现 TRPO 的局部求解与回溯核心；完整采样流程见[讲义](../README.md#第-4-讲回溯线搜索与完整训练流程)。
+演示直接枚举动作与上下文期望，不抽样，没有 Critic、GAE、Gymnasium 或深层网络。它实现 TRPO 的局部求解与回溯核心；完整采样流程见[讲义](../README.md#summary-process)。
 
 ## 3. 参数与输出
 
@@ -60,6 +60,6 @@ python -m unittest discover -s TRPO/code -p test_trpo_demo.py -v
 
 增大阻尼后步长通常更保守。多轮时，每轮重新固定旧参数与优势；预算限制的是相邻两轮策略，不能把每轮 KL 与初始策略到最终策略的 KL 混为一谈。单次测试看到 J 单调，来自本例特殊的精确一步期望结构，不是普遍的 TRPO 收敛结论。
 
-验收：复现[例题 1–4](../examples.md)，解释每个失败候选，展示零梯度保留旧参数，以及超预算且无后续候选时的恢复行为。
+验收：复现[例题 1–4](../README.md#example-1)，解释每个失败候选，展示零梯度保留旧参数，以及超预算且无后续候选时的恢复行为。
 
 [验证记录](validation.md) · [讲义](../README.md) · [练习](../exercises.md)
