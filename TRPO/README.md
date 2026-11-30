@@ -8,9 +8,13 @@
 
 正文按 **为何引入 → 过程推导 → 总结 → 详细例题** 展开。先理解问题，再跟随公式得到算法，最后用完整计算检验理解。
 
+[为何引入](#motivation) → [过程推导](#derivation) → [总结与检查](#summary) → [详细例题](#worked-examples)
+
 <a id="motivation"></a>
 
 ## 一、为何引入 TRPO？
+
+上一章 [Actor-Critic](../ActorCritic/README.md#summary) 已经给出基于优势的策略方向与 Critic 更新。本章沿用冻结的旧策略与优势，把问题推进到“一次更新可以改变多少策略概率”。进入本章前，应能完成 AC 的双参数更新并解释 GAE。
 
 Actor-Critic 给出方向 $g$，常见更新为 $\theta' = \theta+\alpha g$。梯度只描述局部变化；同一学习率在不同状态、参数尺度与训练阶段，可能造成完全不同的动作概率变化。若更新破坏了原有好策略，下一批轨迹质量会明显下降。
 
@@ -256,6 +260,14 @@ $$
 | TRPO | KL 二阶近似、CG、回溯 | 多次 Fisher 向量积与候选评估 |
 | PPO-Clip | 裁剪概率比代理目标 | 常用一阶优化、多轮小批次；裁剪不构成严格 KL 上界 |
 
+### 进入后续学习前的检查点
+
+1. 能说明为何动作比率只修正动作分布，以及平均 KL 与最大状态 KL 的区别。
+2. 能复现例题 2–3，从梯度与 Fisher 求出自然梯度方向和预算步长。
+3. 能复现例题 4，独立判断完整步超预算、半步接受和全部失败恢复的条件。
+
+如果仍有困难，先返回下文相应例题，再核对推导。通过后运行数值实验，并完成课后练习。
+
 <a id="worked-examples"></a>
 
 ## 四、详细例题：把推导落实到计算
@@ -443,6 +455,12 @@ $$
 
 之后即使拟合 Critic，也不能在回溯每个候选时重新计算优势；否则比较的已不是同一个代理目标。
 
+## 学完本章，接下来研究什么？
+
+至此，已从 MDP 的问题建模走到价值估计、直接策略优化与受约束更新。回看同一宝箱任务：MDP 定义目标，DP 用模型规划，MC/TD 用数据估计，PG/AC 给出策略方向，TRPO 约束方向上的步幅。
+
+下一步可以研究 PPO：它试图用更易执行的一阶代理优化控制策略更新。阅读 PPO 时应追问“裁剪概率比是否等价于严格 KL 约束”，并与本章的完整 KL 回溯比较。本仓库尚无独立 PPO 课程；也可以先返回[总学习路线](../README.md)，把已有七章的检查点与实验走通。
+
 ## 附：学习资料与实验
 
 | 资料 | 内容 |
@@ -464,4 +482,4 @@ $$
 - Schulman et al., 2016, [High-Dimensional Continuous Control Using Generalized Advantage Estimation](https://arxiv.org/abs/1506.02438)：GAE。
 - [OpenAI Spinning Up：TRPO](https://spinningup.openai.com/en/latest/algorithms/trpo.html)：目标、更新过程和实现思路。
 
-[返回总目录](../README.md) · [例题索引](examples.md) · [课后练习](exercises.md)
+[上一章：Actor-Critic](../ActorCritic/README.md) · [返回总目录](../README.md) · [例题索引](examples.md) · [课后练习](exercises.md)
