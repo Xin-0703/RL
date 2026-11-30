@@ -455,11 +455,11 @@ $$
 
 之后即使拟合 Critic，也不能在回溯每个候选时重新计算优势；否则比较的已不是同一个代理目标。
 
-## 学完本章，接下来研究什么？
+## 学完本章，为什么进入 PPO？
 
 至此，已从 MDP 的问题建模走到价值估计、直接策略优化与受约束更新。回看同一宝箱任务：MDP 定义目标，DP 用模型规划，MC/TD 用数据估计，PG/AC 给出策略方向，TRPO 约束方向上的步幅。
 
-下一步可以研究 PPO：它试图用更易执行的一阶代理优化控制策略更新。阅读 PPO 时应追问“裁剪概率比是否等价于严格 KL 约束”，并与本章的完整 KL 回溯比较。本仓库尚无独立 PPO 课程；也可以先返回[总学习路线](../README.md)，把已有七章的检查点与实验走通。
+下一章 [PPO](../PPO/README.md#motivation) 保留旧策略数据、优势和概率比代理，使用裁剪目标与一阶多轮优化，省去 Fisher 求解和回溯。带着“裁剪是否等价于严格 KL 约束”这个问题继续学习，比较平台激励、KL 提前停止与本章候选拒绝的区别。
 
 ## 附：学习资料与实验
 
@@ -482,4 +482,4 @@ $$
 - Schulman et al., 2016, [High-Dimensional Continuous Control Using Generalized Advantage Estimation](https://arxiv.org/abs/1506.02438)：GAE。
 - [OpenAI Spinning Up：TRPO](https://spinningup.openai.com/en/latest/algorithms/trpo.html)：目标、更新过程和实现思路。
 
-[上一章：Actor-Critic](../ActorCritic/README.md) · [返回总目录](../README.md) · [例题索引](examples.md) · [课后练习](exercises.md)
+[上一章：Actor-Critic](../ActorCritic/README.md) · [下一章：PPO](../PPO/README.md) · [返回总目录](../README.md) · [例题索引](examples.md) · [课后练习](exercises.md)
