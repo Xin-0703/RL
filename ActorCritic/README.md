@@ -4,17 +4,19 @@
 >
 > 建议学时：4 次 45 分钟理论课，另加 1 次 90 分钟实验。
 >
-> 先修知识：[MDP](../MDP/README.md)、[策略梯度](../PolicyGradient/README.md)、期望、梯度下降；建议对照 [DQN](../DQN/README.md) 理解 TD 自举。
+> 先修知识：[MDP](../MDP/README.md)、[策略梯度](../PolicyGradient/README.md)、期望、梯度下降；建议先复习 [TD](../TD/README.md)，并对照 [Q-learning](../QLearning/README.md) 区分评价与控制。
 
 本章按 **为何引入 → 过程推导 → 总结 → 详细例题** 学习；先尝试解释问题，再跟随公式，最后手算并实验。
 
 [为何引入](#motivation) → [过程推导](#derivation) → [总结与检查](#summary) → [详细例题](#worked-examples)
 
+**配套编程：** [Python 从零分步教程](code/tutorial.md) → [最小可运行核心](code/from_zero.py) → [完整实验](code/README.md)。
+
 <a id="motivation"></a>
 
 ## 一、为何引入 Actor-Critic？
 
-上一章 [策略梯度](../PolicyGradient/README.md) 用完整回报或回报减基线更新策略。本章将 [DQN 章中的 TD 自举思想](../DQN/README.md#td-bridge) 用于当前策略的 V 评价，让策略与价值协同学习；Critic 的目标不会对下一动作取 max。
+上一章 [策略梯度](../PolicyGradient/README.md) 用完整回报或回报减基线更新策略。本章将 [TD 章中的自举思想](../TD/README.md#derivation) 用于当前策略的 V 评价，让策略与价值协同学习；Critic 的目标不会对下一动作取 max。
 
 单靠完整回报评价动作，需要等待回合结束且可能噪声很大。若已有对未来收益的估计，就可以用一步奖励加后续 V 构造评价；Actor-Critic 训练这个估计器，同时利用它改进策略。关键问题是：这种评价何时等于优势，估计不准时会怎样？
 

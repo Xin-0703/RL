@@ -10,6 +10,8 @@
 
 [为何引入](#motivation) → [过程推导](#derivation) → [总结与检查](#summary) → [详细例题](#worked-examples)
 
+**配套编程：** [Python 从零分步教程](code/tutorial.md) → [最小可运行核心](code/from_zero.py) → [完整实验](code/README.md)。
+
 <a id="motivation"></a>
 
 ## 一、为何引入策略梯度？

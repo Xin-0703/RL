@@ -4,23 +4,25 @@
 >
 > 建议学时：3 次课，每次 45 分钟，另加 1 次编程实验。
 >
-> 先修知识：期望、导数、梯度下降、神经网络的基本输入输出；本章同时补充必要的强化学习概念。
+> 先修知识：[TD](../TD/README.md)、[Q-learning](../QLearning/README.md)、期望、导数、梯度下降与神经网络的基本输入输出。
 
 本章按 **为何引入 → 过程推导 → 总结 → 详细例题** 学习；先尝试解释问题，再跟随公式，最后手算并实验。
 
 [为何引入](#motivation) → [过程推导](#derivation) → [总结与检查](#summary) → [详细例题](#worked-examples)
 
+**配套编程：** [Python 从零分步教程](code/tutorial.md) → [最小可运行核心](code/from_zero.py) → [完整实验](code/README.md)。
+
 <a id="motivation"></a>
 
 ## 一、为何引入 DQN？
 
-上一章 [MC](../MonteCarlo/README.md) 通过完整回报学习 Q，但反馈要等到回合结束。这里先回顾 [DP](../DynamicProgramming/README.md) 的贝尔曼递推，依次学习 TD 自举、Q-learning 和函数逼近，最后组成 DQN。
+上一章 [Q-learning](../QLearning/README.md) 已用一步样本与贪心目标学会动作控制，[TD](../TD/README.md) 也已解释自举。本章不再承担这两种算法的完整教学，重点解决“状态太多无法存表”之后的函数逼近、损失与训练稳定性。
 
-DQN 要衔接两个问题：能否只观察一步就更新长期价值，以及状态多到无法逐个存表时怎样表示 Q。TD/Q-learning 解决第一个问题，神经网络解决第二个；经验回放和目标网络进一步缓解网络训练的不稳定。
+表格 Q-learning 为每个状态动作保存独立数值；图像和连续观测无法逐个列举。DQN 用神经网络近似 Q，沿损失梯度共享参数；经验回放与目标网络进一步缓解样本相关和目标变化造成的不稳定。
 
 <a id="第-1-讲学习目标与问题引入"></a>
 
-### 1.1 一步反馈与大量状态带来的问题
+### 1.1 从有限 Q 表到大量状态
 
 <a id="11-课堂情境眼前金币还是山洞宝箱"></a>
 
@@ -43,9 +45,9 @@ G(\text{拿金币})=3,\qquad
 G(\text{进山洞，再开宝箱})=-1+0.9\times8=6.2.
 $$
 
-本课的问题：**环境没有提前告诉机器人奖励规律，它怎样通过交互学会选择长期回报更高的动作？**
+前章已会用表格解决这个任务。本章的问题是：**如果状态变成图像或大量连续观测，怎样用网络表示 Q，同时保留正确的样本目标和参数更新逻辑？**
 
-接下来沿着 **回报与贝尔曼目标 → TD(0) → Q-learning → 网络近似 Q → 回放与目标网络 → 损失梯度 → 独立评价** 展开推导。
+接下来沿着 **复习 Q-learning 目标 → 网络近似 Q → 回放与目标网络 → 损失梯度 → 独立评价** 展开推导。
 
 <a id="derivation"></a>
 
@@ -182,54 +184,21 @@ $$
 
 ### 2.3 从 Q-learning 到 DQN
 
-先从 MC 走到 TD 的固定策略评价，再将下一步目标改成最大动作价值得到 Q-learning，最后将表格替换为网络。
+前两章已经完成 TD 与表格 Q-learning。这里只保留连接网络所需的一步目标，详细更新与策略区别请回看独立章节。
 
 <a id="td-bridge"></a>
-
-#### 先从 MC 走到 TD(0)，再走到 Q-learning
-
-MC 用完整 $G_t$ 作为固定策略价值的目标。利用上一章已学的回报递推，将尚未观察到的尾部回报替换为当前价值估计，得到
-
-$$
-y_t^{MC}=G_t,\qquad y_t^{TD}=R_{t+1}+\gamma(1-d_t)V(S_{t+1}),
-$$
-
-$$
-\delta_t=y_t^{TD}-V(S_t),\qquad
-V(S_t)\leftarrow V(S_t)+\alpha\delta_t.
-$$
-
-这就是 TD(0) 的基本预测更新：采到一步即可更新，后续仍遵循正在评价的策略，因此没有 max。用估计尾部替代实际尾部称为自举，目标可能受价值误差影响。
-
-例如进山洞奖励 −1，当前 $V(S_0)=2,V(S_1)=5,\gamma=0.9$，则 TD 目标为 3.5，误差为 1.5。若 $\alpha=0.1$，新 $V(S_0)=2.15$；并不需要等开箱结果出现。
-
-接下来将“评价固定策略的 V”改成“学习最优动作价值 Q”，下一步目标选择最大 Q，便得到 Q-learning。这里的 max 改变了所学习的目标策略，而不是所有 TD 方法的通用定义。
-
 <a id="31-用交互样本代替环境模型"></a>
 
-#### 用交互样本代替环境模型
+#### 已独立成章的 TD 与 Q-learning
 
-不知道环境转移概率时，观察一条经验 $(s,a,r,s',d)$，构造目标：
-
-$$
-y=r+\gamma(1-d)\max_{a'}Q(s',a').
-$$
-
-这里用当前估计去预测后续价值，称为**自举（bootstrapping）**。单个样本并不等于完整期望，需要反复采样和更新。
-
-定义时序差分误差（TD error）：
+TD 预测与表格控制的完整推导见 [TD](../TD/README.md#derivation) 和 [Q-learning](../QLearning/README.md#derivation)。本章仅复习网络目标所需的一条关系：
 
 $$
-\delta=y-Q(s,a).
+y=r+\gamma(1-d)\max_{a'}Q(s',a'),\qquad
+Q(s,a)\leftarrow Q(s,a)+\alpha[y-Q(s,a)].
 $$
 
-表格 Q-learning 的更新为：
-
-$$
-\boxed{Q(s,a)\leftarrow Q(s,a)+\alpha\delta.}
-$$
-
-$\delta>0$ 表示当前估计偏低，更新会提高它；$\delta<0$ 则降低它。
+表格更新只修改一个元素；下面把这个独立数值换成网络输出，参数共享后就必须沿预测误差对网络求导。
 
 <a id="32-为什么需要神经网络"></a>
 
@@ -518,7 +487,7 @@ $$
 
 DQN 延续了价值学习路线：学习每个离散动作的长期价值，再用贪心或带探索的策略选择动作。它使用经验样本和后续价值自举，目标网络提供暂时固定的训练参照；网络的共享参数使更新通常不再只影响一个 Q 值。
 
-**推导主线：** 回报与贝尔曼目标 → TD(0) → Q-learning → 网络近似 Q → 回放与目标网络 → 损失梯度 → 独立评价。
+**推导主线：** 复习 Q-learning 目标 → 网络近似 Q → 回放与目标网络 → 损失梯度 → 独立评价。
 
 $$
 y=r+\gamma(1-d)\max_{a'}Q(s',a';\theta^-),\qquad
@@ -529,7 +498,7 @@ $$
 
 ### 进入下一章前的检查点
 
-1. 能解释 TD(0)、Q-learning、DQN 三个目标的联系，并区分当前策略评价与最优控制。
+1. 能从前章 Q-learning 目标写出 DQN 的目标，说明网络共享参数后更新有何不同。
 2. 能复现例题 2 的两次山洞更新，指出每次从哪个网络读取数值。
 3. 能计算批量目标、损失和导数，并正确处理终止、截断及独立贪心评价。
 
@@ -807,4 +776,4 @@ $$
 4. PyTorch, [Reinforcement Learning (DQN) Tutorial](https://pytorch.org/tutorials/intermediate/reinforcement_q_learning.html).
 5. Gymnasium, [Handling Time Limits](https://gymnasium.farama.org/tutorials/gymnasium_basics/handling_time_limits/).
 
-[总学习路线](../README.md) · [上一章](../MonteCarlo/README.md) · [下一章：策略梯度](../PolicyGradient/README.md)
+[总学习路线](../README.md) · [上一章：Q-learning](../QLearning/README.md) · [下一章：策略梯度](../PolicyGradient/README.md)

@@ -1,5 +1,7 @@
 # 策略梯度编程实验
 
+先完成[Python 从零分步教程](tutorial.md)和[最小脚本](from_zero.py)，再扩展到下文的完整实验。
+
 本目录用表格 softmax 实现 REINFORCE，直接展示 logits、策略概率与梯度。**Python 3.10+ 标准库即可运行**，不依赖 PyTorch、NumPy 或 Gymnasium。所有命令在仓库根目录执行。
 
 ## 1. 快速运行

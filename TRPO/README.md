@@ -10,6 +10,8 @@
 
 [为何引入](#motivation) → [过程推导](#derivation) → [总结与检查](#summary) → [详细例题](#worked-examples)
 
+**配套编程：** [Python 从零分步教程](code/tutorial.md) → [最小可运行核心](code/from_zero.py) → [完整实验](code/README.md)。
+
 <a id="motivation"></a>
 
 ## 一、为何引入 TRPO？
@@ -457,7 +459,7 @@ $$
 
 ## 学完本章，为什么进入 PPO？
 
-至此，已从 MDP 的问题建模走到价值估计、直接策略优化与受约束更新。回看同一宝箱任务：MDP 定义目标，DP 用模型规划，MC/TD 用数据估计，PG/AC 给出策略方向，TRPO 约束方向上的步幅。
+至此，已从 MDP 的问题建模走到价值估计、直接策略优化与受约束更新。回看同一宝箱任务：MDP 定义目标，DP 用模型规划，MC/TD 用数据估计，Q-learning/DQN 学动作控制，PG/AC 给出策略方向，TRPO 约束方向上的步幅。
 
 下一章 [PPO](../PPO/README.md#motivation) 保留旧策略数据、优势和概率比代理，使用裁剪目标与一阶多轮优化，省去 Fisher 求解和回溯。带着“裁剪是否等价于严格 KL 约束”这个问题继续学习，比较平台激励、KL 提前停止与本章候选拒绝的区别。
 

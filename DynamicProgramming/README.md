@@ -10,6 +10,8 @@
 
 [为何引入](#motivation) → [过程推导](#derivation) → [总结与检查](#summary) → [详细例题](#worked-examples)
 
+**配套编程：** [Python 从零分步教程](code/tutorial.md) → [最小可运行核心](code/from_zero.py) → [完整实验](code/README.md)。
+
 <a id="motivation"></a>
 
 ## 一、为何引入动态规划（DP）？
@@ -450,7 +452,7 @@ N 个决策状态、每状态最多 A 个动作、每状态动作最多 K 个结
 | DP 价值迭代 | 已知模型 | 对每动作求期望，再 max |
 | Q-learning / DQN | 单步经验 | 样本 $r+\gamma\max Q(s',\cdot)$ |
 
-DP 与 TD 都有自举，DP 不因为“没有采样”就没有自举。DP 求规划解，MC/TD 从未知环境样本学习；模型可以由经验先估计再用 DP 规划，但那时还需考虑模型误差。
+可在后续独立的 [TD](../TD/README.md) 与 [Q-learning](../QLearning/README.md) 章节分别学习预测与控制。DP 与 TD 都有自举，DP 不因为“没有采样”就没有自举。DP 求规划解，MC/TD 从未知环境样本学习；模型可以由经验先估计再用 DP 规划，但那时还需考虑模型误差。
 
 <a id="summary"></a>
 

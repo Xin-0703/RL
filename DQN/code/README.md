@@ -1,5 +1,7 @@
 # DQN 编程实验
 
+先完成[Python 从零分步教程](tutorial.md)和[最小脚本](from_zero.py)，再扩展到下文的完整实验。
+
 本目录使用 PyTorch 实现标准 DQN，包含在线网络、目标网络、均匀经验回放、$\epsilon$-greedy、批量 TD 损失、梯度裁剪、独立评估和模型保存。默认 CPU 运行，无需 GPU。
 
 ## 1. 安装

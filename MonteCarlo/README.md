@@ -10,6 +10,8 @@
 
 [为何引入](#motivation) → [过程推导](#derivation) → [总结与检查](#summary) → [详细例题](#worked-examples)
 
+**配套编程：** [Python 从零分步教程](code/tutorial.md) → [最小可运行核心](code/from_zero.py) → [完整实验](code/README.md)。
+
 <a id="motivation"></a>
 
 ## 一、为何引入蒙特卡洛（MC）？
@@ -628,9 +630,9 @@ $$
 
 ## 学完本章，为什么进入下一章？
 
-MC 已经摆脱模型，却仍要等到整局结束。下一章先用 TD 将完整回报换成“一步奖励 + 当前后续价值”，再用 Q-learning 学习贪心目标，最后用网络替代表格形成 DQN。先走完这三步，再讨论回放和目标网络。
+MC 已经摆脱模型，却仍要等到整局结束。下一章 [TD](../TD/README.md#motivation) 将完整回报换成“一步奖励 + 当前后续价值”，先学会在线评价固定策略；之后再由独立的 Q-learning 章节推进到动作控制，DQN 章节处理网络表示。
 
-继续：[下一章：DQN（先学 TD 与 Q-learning）](../DQN/README.md#motivation)。
+继续：[下一章：TD](../TD/README.md#motivation)。
 
 ## 附：实验、练习与参考资料
 
@@ -673,4 +675,4 @@ MC 的主线是“完整轨迹 → 实际回报 → 价值估计 → 策略改�
 - Sutton & Barto, *Reinforcement Learning: An Introduction*, 2nd ed., Chapter 5: Monte Carlo Methods。重点阅读预测、控制、异策略预测及重要性采样；[作者公开书稿](http://incompleteideas.net/book/the-book-2nd.html)。
 - [Gymnasium：时间限制与自举](https://gymnasium.farama.org/tutorials/gymnasium_basics/handling_time_limits/)，用于理解终止与截断的区别。
 
-[总学习路线](../README.md) · [上一章](../DynamicProgramming/README.md) · [下一章：DQN（先学 TD 与 Q-learning）](../DQN/README.md)
+[总学习路线](../README.md) · [上一章](../DynamicProgramming/README.md) · [下一章：TD](../TD/README.md)
