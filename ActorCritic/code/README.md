@@ -1,5 +1,7 @@
 # Actor-Critic 编程实验
 
+完成基础更新后，进入[章节实战：分步代码、训练与独立评价](../practice.md)。
+
 先完成[Python 从零分步教程](tutorial.md)和[最小脚本](from_zero.py)，再扩展到下文的完整实验。
 
 Python 3.10+ **标准库即可运行**，无需额外安装依赖。使用表格 softmax Actor、表格 V Critic、同策略冻结批次；默认一步 TD，另提供完整 MC 回报减学习基线对照。所有命令从仓库根目录执行。

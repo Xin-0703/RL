@@ -1,5 +1,7 @@
 # TD 编程实验
 
+完成基础更新后，进入[章节实战：分步代码、训练与独立评价](../practice.md)。
+
 先完成[Python 从零分步教程](tutorial.md)和[最小脚本](from_zero.py)，再扩展到下文的完整实验。
 
 Python 3.10+ 标准库即可运行。完整实现见 [td.py](td.py)。

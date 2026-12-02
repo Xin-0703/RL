@@ -12,6 +12,8 @@
 
 **配套编程：** [Python 从零分步教程](code/tutorial.md) → [最小可运行核心](code/from_zero.py) → [完整实验](code/README.md)。
 
+**章节实战：** [任务与逐步 Python 代码](practice.md) → [四阶段可运行项目](code/practice.py)。
+
 <a id="motivation"></a>
 
 ## 一、为何引入 Actor-Critic？
